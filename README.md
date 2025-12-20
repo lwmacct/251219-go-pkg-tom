@@ -2,6 +2,13 @@
 
 Go 泛型类型转换库 — 简洁、类型安全、零依赖。
 
+[![License](https://img.shields.io/github/license/lwmacct/251219-go-pkg-cast)](LICENSE)
+[![Go Reference](https://pkg.go.dev/badge/github.com/lwmacct/251219-go-pkg-cast.svg)](https://pkg.go.dev/github.com/lwmacct/251219-go-pkg-cast)
+[![Go CI](https://github.com/lwmacct/251219-go-pkg-cast/actions/workflows/go-ci.yml/badge.svg)](https://github.com/lwmacct/251219-go-pkg-cast/actions/workflows/go-ci.yml)
+[![codecov](https://codecov.io/gh/lwmacct/251219-go-pkg-cast/branch/main/graph/badge.svg)](https://codecov.io/gh/lwmacct/251219-go-pkg-cast)
+[![Go Report Card](https://goreportcard.com/badge/github.com/lwmacct/251219-go-pkg-cast)](https://goreportcard.com/report/github.com/lwmacct/251219-go-pkg-cast)
+[![GitHub Tag](https://img.shields.io/github/v/tag/lwmacct/251219-go-pkg-cast?sort=semver)](https://github.com/lwmacct/251219-go-pkg-cast/tags)
+
 ## 安装
 
 ```shell
