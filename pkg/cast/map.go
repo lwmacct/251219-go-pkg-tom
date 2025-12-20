@@ -15,6 +15,8 @@ import (
 //   - map[string]any: 直接返回
 //   - map[any]any: 将键转为字符串
 //   - 其他 map 类型: 通过反射逐键转换
+//
+//nolint:nilnil // nil 输入返回 nil map 是期望行为
 func toStringMapAnyE(v any) (map[string]any, error) {
 	if v == nil {
 		return nil, nil
@@ -68,6 +70,8 @@ func toStringMapAnyE(v any) (map[string]any, error) {
 //   - map[string]any: 将值转为字符串
 //   - map[any]any: 将键和值都转为字符串
 //   - 其他 map 类型: 通过反射逐键值转换
+//
+//nolint:nilnil // nil 输入返回 nil map 是期望行为
 func toStringMapStringE(v any) (map[string]string, error) {
 	if v == nil {
 		return nil, nil
@@ -133,6 +137,8 @@ func toStringMapStringE(v any) (map[string]string, error) {
 //   - map[string]any: 将值转为 []string
 //   - map[any]any: 将键转为 string，值转为 []string
 //   - 其他 map 类型: 通过反射逐键值转换
+//
+//nolint:nilnil // nil 输入返回 nil map 是期望行为
 func toStringMapStringSliceE(v any) (map[string][]string, error) {
 	if v == nil {
 		return nil, nil
@@ -259,6 +265,7 @@ func toMapT[T any](v any, targetType reflect.Type) (T, error) {
 		if err != nil {
 			return zero, err
 		}
+		//nolint:forcetypeassert // 已确认 T 为 map[string]any
 		return any(result).(T), nil
 
 	case reflect.String:
@@ -267,6 +274,7 @@ func toMapT[T any](v any, targetType reflect.Type) (T, error) {
 		if err != nil {
 			return zero, err
 		}
+		//nolint:forcetypeassert // 已确认 T 为 map[string]string
 		return any(result).(T), nil
 
 	case reflect.Slice:
@@ -276,6 +284,7 @@ func toMapT[T any](v any, targetType reflect.Type) (T, error) {
 			if err != nil {
 				return zero, err
 			}
+			//nolint:forcetypeassert // 已确认 T 为 map[string][]string
 			return any(result).(T), nil
 		}
 		return zero, fmt.Errorf("不支持的 Map 值类型: %v", elemType)

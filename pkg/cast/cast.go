@@ -46,67 +46,84 @@ func ToE[T any](v any) (T, error) {
 			return zero, nil
 		}
 		// T 是 any/interface{}，直接返回
-		return any(v).(T), nil
+		//nolint:forcetypeassert // T 是 interface{}，断言总是成功
+		return v.(T), nil
 	}
 
 	// 根据目标类型分发
 	switch targetType.Kind() {
 	case reflect.Bool:
 		result, err := toBoolE(v)
+		//nolint:forcetypeassert // 已通过 Kind() 确认 T 为 bool
 		return any(result).(T), err
 
 	case reflect.String:
 		result, err := toStringE(v)
+		//nolint:forcetypeassert // 已通过 Kind() 确认 T 为 string
 		return any(result).(T), err
 
 	case reflect.Int:
 		result, err := toIntE(v)
+		//nolint:forcetypeassert // 已通过 Kind() 确认 T 为 int
 		return any(result).(T), err
 	case reflect.Int8:
 		result, err := toInt64E(v)
+		//nolint:forcetypeassert,gosec // Kind() 确认 T 为 int8；溢出由调用方处理
 		return any(int8(result)).(T), err
 	case reflect.Int16:
 		result, err := toInt64E(v)
+		//nolint:forcetypeassert,gosec // Kind() 确认 T 为 int16；溢出由调用方处理
 		return any(int16(result)).(T), err
 	case reflect.Int32:
 		result, err := toInt64E(v)
+		//nolint:forcetypeassert,gosec // Kind() 确认 T 为 int32；溢出由调用方处理
 		return any(int32(result)).(T), err
 	case reflect.Int64:
 		// 特殊处理 time.Duration
 		if targetType == reflect.TypeFor[time.Duration]() {
 			result, err := toDurationE(v)
+			//nolint:forcetypeassert // 已确认 T 为 time.Duration
 			return any(result).(T), err
 		}
 		result, err := toInt64E(v)
+		//nolint:forcetypeassert // 已通过 Kind() 确认 T 为 int64
 		return any(result).(T), err
 
 	case reflect.Uint:
 		result, err := toUintE(v)
+		//nolint:forcetypeassert // 已通过 Kind() 确认 T 为 uint
 		return any(result).(T), err
 	case reflect.Uint8:
 		result, err := toUint64E(v)
+		//nolint:forcetypeassert,gosec // Kind() 确认 T 为 uint8；溢出由调用方处理
 		return any(uint8(result)).(T), err
 	case reflect.Uint16:
 		result, err := toUint64E(v)
+		//nolint:forcetypeassert,gosec // Kind() 确认 T 为 uint16；溢出由调用方处理
 		return any(uint16(result)).(T), err
 	case reflect.Uint32:
 		result, err := toUint64E(v)
+		//nolint:forcetypeassert,gosec // Kind() 确认 T 为 uint32；溢出由调用方处理
 		return any(uint32(result)).(T), err
 	case reflect.Uint64:
 		result, err := toUint64E(v)
+		//nolint:forcetypeassert // 已通过 Kind() 确认 T 为 uint64
 		return any(result).(T), err
 
 	case reflect.Float32:
 		result, err := toFloat64E(v)
+		//nolint:forcetypeassert // 已通过 Kind() 确认 T 为 float32
 		return any(float32(result)).(T), err
 	case reflect.Float64:
 		result, err := toFloat64E(v)
+		//nolint:forcetypeassert // 已通过 Kind() 确认 T 为 float64
 		return any(result).(T), err
 
 	case reflect.Struct:
 		// 特殊处理 time.Time
 		if targetType == reflect.TypeFor[time.Time]() {
 			result, err := toTimeE(v)
+			//nolint:forcetypeassert // 已确认 T 为 time.Time
 			return any(result).(T), err
 		}
 		return zero, fmt.Errorf("不支持的结构体类型 %T", zero)
@@ -130,6 +147,7 @@ func toSliceT[T any](v any, targetType reflect.Type) (T, error) {
 	// 特殊处理 []byte
 	if elemType.Kind() == reflect.Uint8 {
 		result, err := toBytesE(v)
+		//nolint:forcetypeassert // 已确认 T 为 []byte
 		return any(result).(T), err
 	}
 

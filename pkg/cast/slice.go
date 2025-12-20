@@ -113,12 +113,15 @@ func convertToType(v any, targetType reflect.Type) (any, error) {
 		return toIntE(v)
 	case reflect.Int8:
 		i, err := toInt64E(v)
+		//nolint:gosec // int64 -> int8 溢出是类型转换的预期行为
 		return int8(i), err
 	case reflect.Int16:
 		i, err := toInt64E(v)
+		//nolint:gosec // int64 -> int16 溢出是类型转换的预期行为
 		return int16(i), err
 	case reflect.Int32:
 		i, err := toInt64E(v)
+		//nolint:gosec // int64 -> int32 溢出是类型转换的预期行为
 		return int32(i), err
 	case reflect.Int64:
 		// 特殊处理 time.Duration
@@ -130,12 +133,15 @@ func convertToType(v any, targetType reflect.Type) (any, error) {
 		return toUintE(v)
 	case reflect.Uint8:
 		u, err := toUint64E(v)
+		//nolint:gosec // uint64 -> uint8 溢出是类型转换的预期行为
 		return uint8(u), err
 	case reflect.Uint16:
 		u, err := toUint64E(v)
+		//nolint:gosec // uint64 -> uint16 溢出是类型转换的预期行为
 		return uint16(u), err
 	case reflect.Uint32:
 		u, err := toUint64E(v)
+		//nolint:gosec // uint64 -> uint32 溢出是类型转换的预期行为
 		return uint32(u), err
 	case reflect.Uint64:
 		return toUint64E(v)

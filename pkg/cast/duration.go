@@ -45,6 +45,7 @@ func toDurationE(v any) (time.Duration, error) {
 		return time.Duration(val) * time.Second, nil
 
 	case uint:
+		//nolint:gosec // uint -> int64 溢出在此上下文可接受
 		return time.Duration(val) * time.Second, nil
 	case uint8:
 		return time.Duration(val) * time.Second, nil
@@ -53,6 +54,7 @@ func toDurationE(v any) (time.Duration, error) {
 	case uint32:
 		return time.Duration(val) * time.Second, nil
 	case uint64:
+		//nolint:gosec // uint64 -> int64 溢出在此上下文可接受
 		return time.Duration(val) * time.Second, nil
 
 	case float32:

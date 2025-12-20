@@ -88,16 +88,16 @@ func TestTo_BoolToInt(t *testing.T) {
 
 func TestTo_NilInput(t *testing.T) {
 	assert.Equal(t, 0, To[int](nil))
-	assert.Equal(t, 0.0, To[float64](nil))
-	assert.Equal(t, "", To[string](nil))
-	assert.Equal(t, false, To[bool](nil))
+	assert.InDelta(t, 0.0, To[float64](nil), 0.001)
+	assert.Empty(t, To[string](nil))
+	assert.False(t, To[bool](nil))
 }
 
 func TestTo_JSONNumber(t *testing.T) {
 	num := json.Number("42")
 
 	assert.Equal(t, int64(42), To[int64](num))
-	assert.Equal(t, 42.0, To[float64](num))
+	assert.InDelta(t, 42.0, To[float64](num), 0.001)
 	assert.Equal(t, "42", To[string](num))
 }
 
@@ -115,22 +115,22 @@ func TestToE_ZeroValueShouldNotBeError(t *testing.T) {
 	t.Run("字符串 'false' 转 bool 应成功", func(t *testing.T) {
 		result, err := ToE[bool]("false")
 		require.NoError(t, err)
-		assert.Equal(t, false, result)
+		assert.False(t, result)
 	})
 
 	t.Run("字符串 '0.0' 转 float64 应成功", func(t *testing.T) {
 		result, err := ToE[float64]("0.0")
 		require.NoError(t, err)
-		assert.Equal(t, 0.0, result)
+		assert.InDelta(t, 0.0, result, 0.001)
 	})
 }
 
 func TestToE_InvalidConversionShouldError(t *testing.T) {
 	_, err := ToE[int]("not-a-number")
-	assert.Error(t, err)
+	require.Error(t, err)
 
 	_, err = ToE[float64]("not-a-float")
-	assert.Error(t, err)
+	require.Error(t, err)
 }
 
 // ============================================================================
@@ -183,6 +183,7 @@ func TestTo_Time(t *testing.T) {
 			name:  "RFC3339 格式",
 			input: "2024-01-15T10:30:00Z",
 			validate: func(t *testing.T, result time.Time) {
+				t.Helper()
 				assert.Equal(t, 2024, result.Year())
 				assert.Equal(t, time.January, result.Month())
 				assert.Equal(t, 15, result.Day())
@@ -192,6 +193,7 @@ func TestTo_Time(t *testing.T) {
 			name:  "日期格式",
 			input: "2024-01-15",
 			validate: func(t *testing.T, result time.Time) {
+				t.Helper()
 				assert.Equal(t, 2024, result.Year())
 				assert.Equal(t, time.January, result.Month())
 				assert.Equal(t, 15, result.Day())
@@ -201,6 +203,7 @@ func TestTo_Time(t *testing.T) {
 			name:  "Unix 时间戳",
 			input: int64(1705312200), // 2024-01-15 10:30:00 UTC
 			validate: func(t *testing.T, result time.Time) {
+				t.Helper()
 				assert.Equal(t, 2024, result.Year())
 			},
 		},
@@ -208,6 +211,7 @@ func TestTo_Time(t *testing.T) {
 			name:  "空字符串",
 			input: "",
 			validate: func(t *testing.T, result time.Time) {
+				t.Helper()
 				assert.True(t, result.IsZero())
 			},
 		},
@@ -215,6 +219,7 @@ func TestTo_Time(t *testing.T) {
 			name:  "nil",
 			input: nil,
 			validate: func(t *testing.T, result time.Time) {
+				t.Helper()
 				assert.True(t, result.IsZero())
 			},
 		},
@@ -344,7 +349,7 @@ func TestTo_AllFloatTypes(t *testing.T) {
 
 func TestTo_CrossTypeConversion(t *testing.T) {
 	// int -> float64
-	assert.Equal(t, 42.0, To[float64](42))
+	assert.InDelta(t, 42.0, To[float64](42), 0.001)
 
 	// float64 -> int（截断）
 	assert.Equal(t, 3, To[int](3.9))
@@ -354,9 +359,9 @@ func TestTo_CrossTypeConversion(t *testing.T) {
 	assert.Equal(t, "false", To[string](false))
 
 	// int -> bool（只有 1 是 true）
-	assert.Equal(t, true, To[bool](1))
-	assert.Equal(t, false, To[bool](0))
-	assert.Equal(t, false, To[bool](2))
+	assert.True(t, To[bool](1))
+	assert.False(t, To[bool](0))
+	assert.False(t, To[bool](2))
 }
 
 // ============================================================================
@@ -552,9 +557,9 @@ func TestTo_StringMapStringSlice(t *testing.T) {
 func TestToE_Map_Error(t *testing.T) {
 	// 非 map 类型应返回错误
 	_, err := ToE[map[string]any]("not-a-map")
-	assert.Error(t, err)
+	require.Error(t, err)
 
 	// 不支持的 map 值类型
 	_, err = ToE[map[string]int](map[string]any{"a": 1})
-	assert.Error(t, err)
+	require.Error(t, err)
 }

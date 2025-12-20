@@ -2,6 +2,7 @@ package cast
 
 import (
 	"encoding/json"
+	"errors"
 	"fmt"
 	"math"
 	"strconv"
@@ -86,6 +87,7 @@ func toInt64E(v any) (int64, error) {
 	case int32:
 		return int64(val), nil
 	case uint:
+		//nolint:gosec // uint -> int64 溢出是类型转换的预期行为
 		return int64(val), nil
 	case uint8:
 		return int64(val), nil
@@ -127,13 +129,15 @@ func toInt64E(v any) (int64, error) {
 		if f, err := val.Float64(); err == nil {
 			return int64(f), nil
 		}
-		return 0, fmt.Errorf("无法将 json.Number 转换为 int64")
+		return 0, errors.New("无法将 json.Number 转换为 int64")
 	default:
 		return 0, fmt.Errorf("无法将 %T 转换为 int64", v)
 	}
 }
 
 // toUint64E 将任意值转换为 uint64。
+//
+//nolint:gocyclo // 类型转换函数本质上需要多分支处理各种类型
 func toUint64E(v any) (uint64, error) {
 	if v == nil {
 		return 0, nil
@@ -209,7 +213,7 @@ func toUint64E(v any) (uint64, error) {
 		if f, err := val.Float64(); err == nil && f >= 0 {
 			return uint64(f), nil
 		}
-		return 0, fmt.Errorf("无法将 json.Number 转换为 uint64")
+		return 0, errors.New("无法将 json.Number 转换为 uint64")
 	default:
 		return 0, fmt.Errorf("无法将 %T 转换为 uint64", v)
 	}

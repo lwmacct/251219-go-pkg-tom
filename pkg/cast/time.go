@@ -65,10 +65,12 @@ func toTimeE(v any) (time.Time, error) {
 		return time.Unix(val, 0), nil
 
 	case uint:
+		//nolint:gosec // uint -> int64 溢出在此上下文可接受
 		return time.Unix(int64(val), 0), nil
 	case uint32:
 		return time.Unix(int64(val), 0), nil
 	case uint64:
+		//nolint:gosec // uint64 -> int64 溢出在此上下文可接受
 		return time.Unix(int64(val), 0), nil
 
 	case float32:
